@@ -21,8 +21,7 @@ class SystemService extends ChangeNotifier {
   Future<void> initialize() async {
     try {
       // Silent Anonymous Login
-      UserCredential userCredential = await _auth.signInAnonymously();
-      String uid = userCredential.user!.uid;
+      await _auth.signInAnonymously();
 
       // Sync Firestore Profile in real time (using persistent 'adnaan_profile' for session stability)
       _firestore.collection('users').doc('adnaan_profile').snapshots().listen((snapshot) {
@@ -310,7 +309,7 @@ class SystemService extends ChangeNotifier {
       // but wait! Adnaan has Kandiaru's blessing, so the poison effect (-10 Strength) is immune!
       // In-universe lore: Jinwoo drank it, felt strength drop, but then "Kandiaru's Blessing" immediately cured it!
       // Let's implement this easter-egg!
-      bool isImmune = true; // Player Adnaan always has Kandiaru's Blessing!
+      bool isImmune = _player!.name.contains("Adnaan"); // Player Adnaan always has Kandiaru's Blessing!
       if (!isImmune) {
         baseStr = max(5, baseStr - 10);
       }
